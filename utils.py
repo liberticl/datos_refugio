@@ -14,14 +14,14 @@ title_prop = fm.FontProperties(fname=medium)
 graph_prop = fm.FontProperties(fname=regular)
 
 
-def get_data(src_file, delimiter=','):
+def get_data(src_file, delimiter=',') -> pd.DataFrame:
     ext = src_file.split('.')[-1]
     if (ext == 'csv'):
         return pd.read_csv(src_file, delimiter=delimiter, low_memory=False)
     elif (ext in ['xlsx', 'xls']):
         return pd.read_excel(src_file)
     else:
-        return -1
+        return pd.DataFrame()
 
 
 def normalize_rut(rut):

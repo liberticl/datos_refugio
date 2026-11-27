@@ -1,8 +1,20 @@
 import pandas as pd
 from utils import *
+import argparse
+from pathlib import Path
 
-registered = get_data('data/registrados.csv')
-non_registered = get_data('data/no_registrados.csv')
+Path("images").mkdir(parents=True, exist_ok=True)
+
+parser = argparse.ArgumentParser(description="Carga datos actuales o históricos por año.")
+parser.add_argument("--year", type=str, help="Año histórico a consultar (opcional)")
+args = parser.parse_args()
+
+if args.year:
+    registered = get_data(f"history/registrados_{args.year}.csv")
+    non_registered = get_data(f"history/no_registrados_{args.year}.csv")
+else:
+    registered = get_data("data/registrados.csv")
+    non_registered = get_data("data/no_registrados.csv")
 
 registered = registered.dropna(subset=['RUT'])
 non_registered = non_registered.dropna(subset=['RUT'])
