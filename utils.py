@@ -5,6 +5,7 @@ from matplotlib import font_manager as fm
 import mplcursors
 
 
+YEAR = 2025
 COLORS = ['#ff9999', '#66b3ff', '#99ff99', '#ffcc99']
 
 regular = 'static/Urbanist-Regular.ttf'
@@ -38,7 +39,7 @@ def get_day(date):
 
 
 def parse_time(hour_str):
-    reference_date = datetime(2024, 12, 8)
+    reference_date = datetime(YEAR, 12, 8)
     time_parts = hour_str.split(':')
     hour, minute = map(int, time_parts[:2])
     dt = datetime.combine(reference_date, datetime.min.time()) + timedelta(hours=hour, minutes=minute)

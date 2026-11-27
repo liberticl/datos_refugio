@@ -23,7 +23,7 @@ non_registered = non_registered.dropna(subset=['RUT'])
 # - Graficar hora de salida y superponer con gráfico de hora de entrada
 
 registered['RUT'] = registered['RUT'].apply(normalize_rut)
-registered['Fecha Registro'] = pd.to_datetime(registered['Marca temporal'], dayfirst=True)
+registered['Fecha Registro'] = pd.to_datetime(registered['Marca temporal'], format='mixed', dayfirst=True)
 non_registered['RUT'] = non_registered['RUT'].apply(normalize_rut)
 people = pd.concat([registered, non_registered], axis=0)
 people = people.dropna(subset=['Ingreso', 'Salida'])
